@@ -1,0 +1,15 @@
+title: Zhi’s Log
+author: Zhicheng Liu
+description: 记录 LLM 推理、系统和性能优化方面的学习与实验。
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://lzzzzzc.github.io
+theme: shiro
+
+index_generator:
+  order_by: -date
+
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  hljs: false

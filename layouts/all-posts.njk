@@ -1,0 +1,33 @@
+{% extends "_layout.njk" %}
+{% from "_macro/ui.njk" import section_title with context %}
+{% from "_macro/archive.njk" import render_simple_list with context %}
+
+{% block content %}
+<section class="mx-auto max-w-3xl">
+    {{ section_title(page.title) }}
+    {% set categories = category_index_cards() %}
+    {% set unfiled = uncategorized_posts() %}
+    {% if categories.length or unfiled.length %}
+    <div class="category-tree max-w-2xl mx-auto">
+        {% for category in categories %}
+        <section class="category-block" style="--category-depth: {{ category.depth }}">
+            <h2 class="category-block-head">
+                <a class="category-node-name" href="{{ href_for(category.path) }}">{{ escape_html(category.name) }}</a>
+            </h2>
+            {% if category.posts.length %}
+            <div class="category-block-body">{{ render_simple_list(category.posts) }}</div>
+            {% endif %}
+        </section>
+        {% endfor %}
+        {% if unfiled.length %}
+        <section class="category-block" style="--category-depth: 0">
+            <h2 class="category-block-head category-node-name">未分类</h2>
+            <div class="category-block-body">{{ render_simple_list(unfiled) }}</div>
+        </section>
+        {% endif %}
+    </div>
+    {% else %}
+    {% include "_partial/common/empty.njk" %}
+    {% endif %}
+</section>
+{% endblock %}

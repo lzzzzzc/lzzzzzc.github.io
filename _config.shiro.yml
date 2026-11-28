@@ -4,8 +4,13 @@ site:
 menu:
   - name: 首页
     url: /
+  - name: 全部
+    url: /categories/
   - name: 关于
     url: /about/
+
+category_index:
+  preview_limit: 0
 
 search:
   enabled: true

@@ -19,5 +19,8 @@
     "hexo-renderer-marked": "^7.0.0",
     "hexo-server": "^3.0.0",
     "hexo-theme-shiro": "1.6.1"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
   }
 }

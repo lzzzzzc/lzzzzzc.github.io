@@ -6,3 +6,10 @@ menu:
     url: /
   - name: 关于
     url: /about/
+
+search:
+  enabled: true
+
+mathjax:
+  enabled: true
+  every_page: false

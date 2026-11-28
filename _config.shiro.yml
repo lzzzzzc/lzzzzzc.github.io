@@ -1,3 +1,6 @@
+site:
+  seal_text: "Z"
+
 menu:
   - name: 首页
     url: /

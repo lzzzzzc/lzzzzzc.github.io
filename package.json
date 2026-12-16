@@ -18,7 +18,12 @@
     "hexo-generator-tag": "^2.0.0",
     "hexo-renderer-marked": "^7.0.0",
     "hexo-server": "^3.0.0",
-    "hexo-theme-shiro": "1.6.1"
+    "hexo-theme-shiro": "1.6.1",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "micromark": "4.0.3",
+    "micromark-extension-gfm": "3.0.0",
+    "parse5": "7.3.0"
   },
   "devDependencies": {
     "pagefind": "1.6.0"

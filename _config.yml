@@ -6,6 +6,8 @@ timezone: Asia/Shanghai
 url: https://lzzzzzc.github.io
 theme: shiro
 
+skip_render: media/siyuan/**
+
 index_generator:
   order_by: -date
 

@@ -32,6 +32,8 @@ test('publishes safe articles, updates them in place, and protects the published
   const good = { id, box, path: `/${id}.sy` };
   const blocked = { id: badId, box, path: `/${badId}.sy` };
   const body = [
+    '# 开始', '## 小节', '### 细节', '#### 子标题', '##### 深层', '###### 末级',
+    '```sh\n# 保留代码中的注释\n```', '正文里的 # 也保留',
     '![图](<assets/fixture pic.svg> "图注")', '[附件][doc]',
     '[doc]: assets/repro.md', '[unused]: assets/not-referenced.pdf',
     '', '$x^2$', '', '```js', 'const literal = "![x](assets/example.png)";', '```',
@@ -117,6 +119,14 @@ test('publishes safe articles, updates them in place, and protects the published
     assert.match(html, /mathjax/i);
     assert.match(html, /<table>/);
     assert.match(html, /assets\/example\.png/);
+    assert.equal(html.match(/<h1\b/g)?.length, 1);
+    for (const [level, name] of [[2, '开始'], [3, '小节'], [4, '细节'], [5, '子标题'], [6, '深层'], [6, '末级']]) {
+      assert.ok(html.includes(`<h${level} id="${name}"`));
+    }
+    for (const nav of ['tocSidebar', 'tocInline']) {
+      const toc = html.split(`id="${nav}"`)[1].split('</nav>')[0];
+      assert.deepEqual([...toc.matchAll(/data-target="([^"]+)"/g)].map(m => m[1]), ['开始', '小节', '细节']);
+    }
     assert.equal(head(), base);
 
     assert.match(await invoke(['--publish'], 1), /embedded content/);
@@ -126,9 +136,12 @@ test('publishes safe articles, updates them in place, and protects the published
     assert.match(post(), /title: "首篇：测试"/);
     assert.match(post(), /tags: \["推理"\]/);
     assert.match(post(), /mathjax: true/);
+    assert.match(post(), /^## 开始$/m);
+    assert.match(post(), /^# 保留代码中的注释$/m);
+    assert.match(post(), /^正文里的 # 也保留$/m);
     assert.match(post(), /\[doc\]: \/media\/siyuan\/[^\s]+\.md/);
     assert.match(post(), /src="\/media\/siyuan\/[^\s]+\.svg"/);
-    assert.equal(git(origin, 'ls-tree', '-r', '--name-only', 'main', 'source/media/siyuan').split('\n').length, 2);
+    assert.equal(git(origin, 'ls-tree', '-r', '--name-only', 'main', `source/media/siyuan/${id}`).split('\n').length, 2);
     const date = /^date: .+$/m.exec(post())[0];
     const url = /^permalink: .+$/m.exec(post())[0];
 
@@ -145,6 +158,7 @@ test('publishes safe articles, updates them in place, and protects the published
     assert.notEqual(updated, first);
     assert.match(post(), /修改后标题/);
     assert.match(post(), /这里是更新后的正文/);
+    assert.match(post(), /^## 开始$/m);
     assert.ok(post().includes(date) && post().includes(url));
 
     tag = '';

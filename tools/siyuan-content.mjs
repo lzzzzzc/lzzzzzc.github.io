@@ -142,6 +142,12 @@ function collectMarkdown(body, id, math) {
   }
 
   walk(ast, 'children', (node) => {
+    // Shiro renders the post title as H1. Shift only SiYuan's Markdown
+    // heading markers, using the same source offsets as the asset edits.
+    if (node.type === 'heading' && node.depth < 6) {
+      const start = node.position.start.offset;
+      if (body[start] === '#') edits.push({ start, end: start, value: '#' });
+    }
     if (['link', 'image', 'definition'].includes(node.type)) {
       const asset = publicAsset(node.url);
       if (node.type === 'definition' && !references.delete(node.identifier)) return;

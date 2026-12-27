@@ -12,6 +12,9 @@ menu:
 category_index:
   preview_limit: 0
 
+toc:
+  depth: 4
+
 search:
   enabled: true
 

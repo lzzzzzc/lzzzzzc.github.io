@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1030" viewBox="0 0 1800 1030">
+<rect x="0" y="0" width="1800" height="1030" rx="0" fill="white"/>
+<defs><pattern id="p" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#fff2d7"/><path d="M0 15L15 0" stroke="#f6d69b" stroke-width="3"/></pattern></defs>
+<text x="74" y="89" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="54" fill="#19344c" font-weight="700" text-anchor="start">vLLM V1 · 异构 KV Cache 分组中的空余空间</text>
+<text x="76" y="153" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" fill="#4c657b" font-weight="400" text-anchor="start">3 层全注意力（FA）和 5 层滑动窗口注意力（SWA）按每组 3 层分配，最后一组只用到 2 层。</text>
+<rect x="76" y="192" width="536" height="176" rx="18" fill="#d2e6ff"/>
+<text x="100" y="240" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" fill="#1959a0" font-weight="700" text-anchor="start">Group 0   ·   Full Attention</text>
+<text x="100" y="292" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#19344c" font-weight="400" text-anchor="start">FA 0、FA 1、FA 2</text>
+<text x="100" y="342" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" fill="#1959a0" font-weight="700" text-anchor="start">Block Table  [ 3, 1, 5 ]</text>
+<rect x="632" y="192" width="536" height="176" rx="18" fill="#c6efe4"/>
+<text x="656" y="240" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" fill="#076c61" font-weight="700" text-anchor="start">Group 1   ·   Sliding Window</text>
+<text x="656" y="292" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#19344c" font-weight="400" text-anchor="start">SWA 0、SWA 2、SWA 4</text>
+<text x="656" y="342" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" fill="#076c61" font-weight="700" text-anchor="start">Block Table  [ null, 4, 2 ]</text>
+<rect x="1188" y="192" width="536" height="176" rx="18" fill="#e7defb"/>
+<text x="1212" y="240" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" fill="#62459e" font-weight="700" text-anchor="start">Group 2   ·   Sliding Window</text>
+<text x="1212" y="292" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#19344c" font-weight="400" text-anchor="start">SWA 1、SWA 3、1 个空位</text>
+<text x="1212" y="342" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" fill="#62459e" font-weight="700" text-anchor="start">Block Table  [ null, 6, 7 ]</text>
+<text x="76" y="439" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="36" fill="#19344c" font-weight="700" text-anchor="start">共享 Block Pool</text>
+<text x="1724" y="439" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#4c657b" font-weight="400" text-anchor="end">每个 Block ID 一次分配整列，覆盖 3 个 Buffer。</text>
+<text x="76" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="31" fill="#4c657b" font-weight="700" text-anchor="start">Block ID</text>
+<text x="76" y="590" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="start">Buffer 0</text>
+<text x="76" y="698" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="start">Buffer 1</text>
+<text x="76" y="806" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="start">Buffer 2</text>
+<text x="359" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">1</text>
+<rect x="274" y="535" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="359" y="574" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 0</text>
+<text x="359" y="612" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<rect x="274" y="643" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="359" y="682" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 1</text>
+<text x="359" y="720" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<rect x="274" y="751" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="359" y="790" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 2</text>
+<text x="359" y="828" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<text x="542" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">2</text>
+<rect x="457" y="535" width="170" height="96" rx="12" fill="#c6efe4"/>
+<text x="542" y="574" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#076c61" font-weight="700" text-anchor="middle">SWA 0</text>
+<text x="542" y="612" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<rect x="457" y="643" width="170" height="96" rx="12" fill="#c6efe4"/>
+<text x="542" y="682" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#076c61" font-weight="700" text-anchor="middle">SWA 2</text>
+<text x="542" y="720" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<rect x="457" y="751" width="170" height="96" rx="12" fill="#c6efe4"/>
+<text x="542" y="790" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#076c61" font-weight="700" text-anchor="middle">SWA 4</text>
+<text x="542" y="828" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<text x="725" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">3</text>
+<rect x="640" y="535" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="725" y="574" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 0</text>
+<text x="725" y="612" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 0</text>
+<rect x="640" y="643" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="725" y="682" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 1</text>
+<text x="725" y="720" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 0</text>
+<rect x="640" y="751" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="725" y="790" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 2</text>
+<text x="725" y="828" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 0</text>
+<text x="908" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">4</text>
+<rect x="823" y="535" width="170" height="96" rx="12" fill="#c6efe4"/>
+<text x="908" y="574" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#076c61" font-weight="700" text-anchor="middle">SWA 0</text>
+<text x="908" y="612" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<rect x="823" y="643" width="170" height="96" rx="12" fill="#c6efe4"/>
+<text x="908" y="682" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#076c61" font-weight="700" text-anchor="middle">SWA 2</text>
+<text x="908" y="720" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<rect x="823" y="751" width="170" height="96" rx="12" fill="#c6efe4"/>
+<text x="908" y="790" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#076c61" font-weight="700" text-anchor="middle">SWA 4</text>
+<text x="908" y="828" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<text x="1091" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">5</text>
+<rect x="1006" y="535" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="1091" y="574" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 0</text>
+<text x="1091" y="612" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<rect x="1006" y="643" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="1091" y="682" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 1</text>
+<text x="1091" y="720" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<rect x="1006" y="751" width="170" height="96" rx="12" fill="#d2e6ff"/>
+<text x="1091" y="790" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#1959a0" font-weight="700" text-anchor="middle">FA 2</text>
+<text x="1091" y="828" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<text x="1274" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">6</text>
+<rect x="1189" y="535" width="170" height="96" rx="12" fill="#e7defb"/>
+<text x="1274" y="574" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#62459e" font-weight="700" text-anchor="middle">SWA 1</text>
+<text x="1274" y="612" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<rect x="1189" y="643" width="170" height="96" rx="12" fill="#e7defb"/>
+<text x="1274" y="682" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#62459e" font-weight="700" text-anchor="middle">SWA 3</text>
+<text x="1274" y="720" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 1</text>
+<rect x="1189" y="751" width="170" height="96" rx="12" fill="url(#p)"/>
+<text x="1274" y="810" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#904a00" font-weight="700" text-anchor="middle">Padding</text>
+<text x="1457" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">7</text>
+<rect x="1372" y="535" width="170" height="96" rx="12" fill="#e7defb"/>
+<text x="1457" y="574" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#62459e" font-weight="700" text-anchor="middle">SWA 1</text>
+<text x="1457" y="612" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<rect x="1372" y="643" width="170" height="96" rx="12" fill="#e7defb"/>
+<text x="1457" y="682" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#62459e" font-weight="700" text-anchor="middle">SWA 3</text>
+<text x="1457" y="720" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" fill="#19344c" font-weight="400" text-anchor="middle">逻辑块 2</text>
+<rect x="1372" y="751" width="170" height="96" rx="12" fill="url(#p)"/>
+<text x="1457" y="810" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#904a00" font-weight="700" text-anchor="middle">Padding</text>
+<text x="1640" y="512" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="33" fill="#19344c" font-weight="700" text-anchor="middle">8</text>
+<rect x="1555" y="535" width="170" height="96" rx="12" fill="#eef1f5"/>
+<text x="1640" y="594" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#4c657b" font-weight="700" text-anchor="middle">空闲</text>
+<rect x="1555" y="643" width="170" height="96" rx="12" fill="#eef1f5"/>
+<text x="1640" y="702" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#4c657b" font-weight="700" text-anchor="middle">空闲</text>
+<rect x="1555" y="751" width="170" height="96" rx="12" fill="#eef1f5"/>
+<text x="1640" y="810" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" fill="#4c657b" font-weight="700" text-anchor="middle">空闲</text>
+<rect x="76" y="895" width="36" height="36" rx="6" fill="url(#p)"/>
+<text x="132" y="924" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" fill="#884800" font-weight="400" text-anchor="start">ID 6 和 7 已分给 Group 2。Buffer 2 中的两个空位没有对应层，无法单独分给其他组。</text>
+<rect x="76" y="957" width="36" height="36" rx="6" fill="#e5eaf0"/>
+<text x="132" y="986" font-family="Liberation Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="30" fill="#4c657b" font-weight="400" text-anchor="start">ID 8 整列空闲，可分给任意组。表中的 null 表示逻辑块 0 已滑出窗口。</text></svg>

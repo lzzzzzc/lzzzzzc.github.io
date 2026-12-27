@@ -149,6 +149,12 @@ test('publishes safe articles, updates them in place, and protects the published
     assert.match(await invoke(['--publish'], 1), /No changes/);
     assert.equal(head(), first);
     assert.equal(blockedExports, 0);
+    // A category added on the blog must survive the next SiYuan sync.
+    git(checkout, 'pull', '--ff-only', 'origin', 'main');
+    const category = 'categories: ["推理框架"]';
+    await writeFile(join(checkout, filename), post().replace('mathjax: true', category + '\nmathjax: true') + '\n');
+    git(checkout, 'commit', '-m', 'Categorize fixture', '--', filename);
+    git(checkout, 'push', 'origin', 'main');
     wantBlockedArticle = false;
     title = '修改后标题';
     revision = '\n\n这里是更新后的正文。';
@@ -159,7 +165,7 @@ test('publishes safe articles, updates them in place, and protects the published
     assert.match(post(), /修改后标题/);
     assert.match(post(), /这里是更新后的正文/);
     assert.match(post(), /^## 开始$/m);
-    assert.ok(post().includes(date) && post().includes(url));
+    assert.ok(post().includes(date) && post().includes(url) && post().includes(category));
 
     tag = '';
     title = '暂停时的标题';

@@ -40,6 +40,7 @@ async function writeArticle(directory, { id, title, tags, body, math, files }) {
   const media = `${mediaDir}/${id}`;
   const permalink = `blog/${id}/`;
   let date = new Date().toISOString();
+  let categories;
   if (existsSync(join(directory, post))) {
     const existing = await readFile(join(directory, post), 'utf8');
     const frontMatter = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(existing)?.[1] ?? '';
@@ -49,6 +50,8 @@ async function writeArticle(directory, { id, title, tags, body, math, files }) {
     const storedDate = /^date: "([^"]+)"\r?$/m.exec(frontMatter)?.[1];
     if (!storedDate || !Number.isFinite(Date.parse(storedDate))) throw new Error(`Invalid publication date in ${post}.`);
     date = storedDate;
+    // Categories are assigned in Hexo, independently of SiYuan's document tags.
+    categories = /^categories:[^\r\n]*(?:\r?\n[ \t]+[^\r\n]+)*/m.exec(frontMatter)?.[0];
   } else if (existsSync(join(directory, media))) {
     throw new Error(`${media} already exists without a matching generated post.`);
   }
@@ -60,6 +63,7 @@ async function writeArticle(directory, { id, title, tags, body, math, files }) {
     `permalink: ${JSON.stringify(permalink)}`,
     `siyuan_id: ${JSON.stringify(id)}`,
     `tags: ${JSON.stringify(tags)}`,
+    ...(categories ? [categories] : []),
     `mathjax: ${math}`,
     'disableNunjucks: true',
     '---',
